@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>DevOps Beginner Fullstack</title>
+</head>
+<body>
+  <h1>Users List from Backend API</h1>
+  <ul id="user-list"></ul>
+
+  <script>
+    fetch('http://3.110.132.169:3000/api/users')
+      .then(response => response.json())
+      .then(users => {
+        const ul = document.getElementById('user-list');
+        users.forEach(user => {
+          const li = document.createElement('li');
+          li.textContent = `${user.id}: ${user.name} (${user.email})`;
+          ul.appendChild(li);
+        });
+      })
+      .catch(err => {
+        document.body.innerHTML += '<p>Error fetching users from backend</p>';
+        console.error(err);
+      });
+  </script>
+</body>
+</html>
+
